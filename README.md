@@ -13,6 +13,7 @@
 
 ### Installation and building
 
+git submodule update --init --recursive
 
 #### Rust
 

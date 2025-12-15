@@ -1,0 +1,29 @@
+{
+  "build": {
+    "dockerfile": "Containerfile",
+    "args": {
+      "USER": "${localEnv:USER}"
+    }
+  },
+  "remoteEnv": {
+    "HISTFILE": "/workspaces/${localWorkspaceFolderBasename}/.devcontainer/.bash_history",
+  },
+  "workspaceMount": "type=bind,src=${localWorkspaceFolder},dst=/workspaces/${localWorkspaceFolderBasename},relabel=shared",
+  "mounts": [
+    "type=bind,src=${localWorkspaceFolder}/.devcontainer/gradle,dst=/home/${localEnv:USER}/.gradle,relabel=shared",
+    "type=bind,src=${localEnv:HOME}/.android,dst=/home/${localEnv:USER}/.android,relabel=shared",
+    "type=bind,src=${localEnv:HOME}/.claude,dst=/home/${localEnv:USER}/.claude,relabel=shared",
+    "type=bind,src=${localEnv:HOME}/.claude.json,dst=/home/${localEnv:USER}/.claude.json,relabel=shared"
+  ]
+  //"postCreateCommand": "npm install --force && cd nodejs-assets/nodejs-project && npm install --force && cd .. && cd .. && npm install -g --include=dev @expo/cli@latest && npm run buildNodeThread && npm run prebuild:ci:android"
+  // "features": {
+  //   "ghcr.io/devcontainers/features/node:1": {
+  //   },
+  //   "ghcr.io/devcontainers/features/java:1": {
+  //   }
+  // },
+  // "runArgs": [
+  //   "--security-opt", "label=disabled"
+  // ]
+}
+
