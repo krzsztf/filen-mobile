@@ -36,6 +36,7 @@
 		"prebuild": "npm run install:prebuilds && expo prebuild",
 		"prebuild:clean": "npm run clean && npm run install:prebuilds && expo prebuild --clean",
 		"prebuild:ci:android": "npm run superclean && npm run install:prebuilds && expo prebuild --clean --platform android",
+		"prebuild:android": "npm run install:prebuilds && expo prebuild --clean --platform android",
 		"prebuild:ci:ios": "npm run superclean && npm run install:prebuilds && expo prebuild --clean --platform ios",
 		"typecheck": "tsc -p ./tsconfig.json --noEmit",
 		"install:filen": "npm install @filen/sdk@latest",
