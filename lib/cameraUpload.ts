@@ -109,6 +109,7 @@ export class CameraUpload {
 
 		if (checkAppState) {
 			if (this.type === "foreground" && useAppStateStore.getState().appState !== "active") {
+                console.log('CameraUpload::canRun::checkAppState => false')
 				return false
 			}
 		}
@@ -159,6 +160,12 @@ export class CameraUpload {
 				powerState.batteryLevel <= 0.15 &&
 				(powerState.batteryState === Battery.BatteryState.UNPLUGGED || powerState.batteryState === Battery.BatteryState.UNKNOWN))
 		) {
+            console.log('CameraUpload::canRun', {
+                state,
+                permStatus: permissions.status,
+                netInfoState,
+                powerState
+            })
 			return false
 		}
 
@@ -592,6 +599,13 @@ export class CameraUpload {
 	public async run(params?: { abortController: AbortController }): Promise<void> {
 		const now = Date.now()
 
+        console.log('CameraUpload::run', {
+            now,
+            nextRunTimeout,
+            type: this.type,
+            mutex: runMutex.count()
+        })
+
 		if (runMutex.count() > 0 && this.type === "foreground") {
 			return
 		}
@@ -644,6 +658,7 @@ export class CameraUpload {
 					checkAppState: true
 				}))
 			) {
+                console.log('CameraUpload::canRun() => false')
                 this.useCameraUploadStore.setWaiting(true)
 				return
 			}
@@ -690,6 +705,8 @@ export class CameraUpload {
 				localItems,
 				remoteItems
 			})
+
+            console.log('CameraUpload::run', { deltas: deltas.length })
 
 			if (deltas.length === 0) {
 				return

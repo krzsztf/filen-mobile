@@ -35,8 +35,11 @@ export const Settings = memo(() => {
 		return cameraUploadParentQuery.data !== null
 	}, [cameraUploadParentQuery.data, cameraUploadParentQuery.status, cameraUpload.enabled])
 
-	const toggleEnabled = useCallback(
-		async (enable: boolean) => {
+    const toggleEnabled = useCallback(
+	    async (enable: boolean) => {
+
+            console.log('photoSettings::toggleEnabled', { enable })
+
 			if (!permissions?.granted || !cameraUploadParentExists || cameraUpload.albums.length === 0) {
 				enable = false
 
