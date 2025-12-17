@@ -55,4 +55,8 @@ RUN cargo install cargo-ndk@3.5.4
 
 ENV PATH="/opt/android-sdk/platform-tools/:$PATH"
 
+USER root
+
+RUN npm install -g @anthropic-ai/claude-code
+
 USER $USER
